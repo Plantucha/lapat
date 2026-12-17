@@ -4,6 +4,8 @@
   SPDX-License-Identifier: Apache-2.0
 -->
 
+<div align="center">
+
 # Lapat — apnoea severity from one-hertz oximetry
 
 **An estimate of the apnoea-hypopnoea index of one night, from blood oxygen once a second. Fitted on open
@@ -11,7 +13,20 @@ recordings only, tested once on research cohorts that no fit saw.**
 
 *"Lapat po dechu" is Czech for "to gasp for breath".* Lapat is a study, and the name of its estimator.
 
+[![Code: Apache-2.0](https://img.shields.io/badge/code-Apache--2.0-2a6fdb?style=for-the-badge)](LICENSE)
+[![Formulas, texts and paper: CC BY 4.0](https://img.shields.io/badge/formulas_·_texts_·_paper-CC_BY_4.0-2a6fdb?style=for-the-badge)](LICENSE-CC-BY-4.0.txt)
+[![Not a medical device](https://img.shields.io/badge/not_a-medical_device-b3261e?style=for-the-badge)](model-cards/lapat.md)
+
+[![Fitted on open recordings](https://img.shields.io/badge/fitted_on-open_recordings-1f8a5b)](ATTRIBUTION.md)
+[![Blind test](https://img.shields.io/badge/blind_test-14%2C388_unseen_recordings-1f8a5b)](#the-two-questions)
+[![Fixed before any score](https://img.shields.io/badge/pre--stated-time--stamped_texts-8a5cf6)](pre-statements/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25344372.svg)](https://doi.org/10.5281/zenodo.25344372)
+[![Checks](https://github.com/Plantucha/lapat/actions/workflows/check.yml/badge.svg)](https://github.com/Plantucha/lapat/actions/workflows/check.yml)
+[![Built with Claude Code](https://img.shields.io/badge/built_with-Claude_Code-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
+
 A byproduct project of **[Tepna](https://tepna.net)**  ·  [github.com/Plantucha/Tepna](https://github.com/Plantucha/Tepna)  ·  [doi:10.5281/zenodo.22068939](https://doi.org/10.5281/zenodo.22068939)
+
+</div>
 
 **Not a medical device. The estimate is a band for one night, not a diagnosis.**
 
@@ -43,7 +58,7 @@ wrist device.
 
 | Folder | What it holds |
 |---|---|
-| [`paper/`](paper/) | The paper of the study, with its two figures. A private draft: not published, no DOI yet. |
+| [`paper/`](paper/) | The paper of the study, with its two figures. Not peer reviewed. |
 | [`model-cards/lapat.md`](model-cards/lapat.md) | The card: what the estimate is, what it needs, where it is wrong, what not to conclude. |
 | [`apnoea/`](apnoea/README.md) | The code: the readers of the reference index, the dip detector and the terms, the fit, the six frozen formula files, the runner of the one blind read, and known-answer tests with lists of planted faults. |
 | [`pre-statements/`](pre-statements/) | The stamped texts: the reference rules with their notes 1 to 11, the pre-statement of the study with the result of the fit side, the pre-statement of the blind read with its result. Each has two time stamps of time-stamp services and a proof in the Bitcoin chain. `stamp.py` checks them. |
@@ -86,6 +101,14 @@ whether a copy has the same bytes; `sources` prints the record and the layout of
 and it prints no file name. On 17 December 2026 each of these files of UCD and of PSG-IPA had the SHA-256 that
 PhysioNet lists, and each of these files of APSAA and of the two iSLEEPS releases had the MD5 that its host
 lists. The files of PSG-Audio were not compared with a list of its host.
+
+## Cite
+
+Planicka M. Lapat: apnoea severity from one-hertz oximetry. Open-data fit, blind test. Version 0.2.0, 2026.
+[doi:10.5281/zenodo.25344372](https://doi.org/10.5281/zenodo.25344372).
+
+[`CITATION.cff`](CITATION.cff) holds the same for a reference manager. Cite the sets too:
+[`ATTRIBUTION.md`](ATTRIBUTION.md) lists them.
 
 ## Licences
 

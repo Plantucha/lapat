@@ -1,7 +1,7 @@
 <!-- Copyright 2026 Michal Planicka. SPDX-License-Identifier: CC-BY-4.0 -->
 # Model card: Lapat (apnoea severity from a finger oximeter)
 
-Paper: [`paper/lapat-paper.md`](../paper/lapat-paper.md), a private draft. The stamped texts of the study are in [`pre-statements/`](../pre-statements/): the
+Paper: [`paper/lapat-paper.md`](../paper/lapat-paper.md), not peer reviewed. The stamped texts of the study are in [`pre-statements/`](../pre-statements/): the
 [result of the fit side](../pre-statements/2026-12-15-lapat-apnoea-severity-prestatement.result.md) and the
 [result of the blind read](../pre-statements/2026-12-16-lapat-blind-read-prestatement.result.md).
 
