@@ -20,7 +20,7 @@ recordings only, tested once on research cohorts that no fit saw.**
 [![Fitted on open recordings](https://img.shields.io/badge/fitted_on-open_recordings-1f8a5b)](ATTRIBUTION.md)
 [![Blind test](https://img.shields.io/badge/one_blind_read-14%2C388_recordings_no_fit_saw-1f8a5b)](#the-two-questions)
 [![Fixed before any score](https://img.shields.io/badge/pre--stated-time--stamped_texts-8a5cf6)](pre-statements/)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25344372.svg)](https://doi.org/10.5281/zenodo.25344372)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25344371.svg)](https://doi.org/10.5281/zenodo.25344371)
 [![Checks](https://github.com/Plantucha/lapat/actions/workflows/check.yml/badge.svg)](https://github.com/Plantucha/lapat/actions/workflows/check.yml)
 [![Built with Claude Code](https://img.shields.io/badge/built_with-Claude_Code-D97757?logo=anthropic&logoColor=white)](https://claude.com/claude-code)
 
@@ -150,8 +150,11 @@ needs and how to report one; a result that disagrees will be listed here like on
 
 ## Cite
 
-Planicka M. Lapat: apnoea severity from one-hertz oximetry. Open-data fit, blind test. Version 0.2.0, 2026.
-[doi:10.5281/zenodo.25344372](https://doi.org/10.5281/zenodo.25344372).
+Planicka M. Lapat: apnoea severity from one-hertz oximetry. Open-data fit, blind test. Version 0.2.1, 2026.
+[doi:10.5281/zenodo.25344371](https://doi.org/10.5281/zenodo.25344371).
+
+This DOI names all versions and leads to the newest; its page lists the DOI of each version. The record holds the
+repository as one archive and the paper as a PDF file beside it.
 
 [`CITATION.cff`](CITATION.cff) holds the same for a reference manager. Cite the sets too:
 [`ATTRIBUTION.md`](ATTRIBUTION.md) lists them.

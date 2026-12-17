@@ -5,7 +5,7 @@ Michal Planicka (ORCID 0009-0008-3501-3596), Tepna project
 
 *Lapat is the name of this study and of its estimator. "Lapat po dechu" is Czech for "to gasp for breath".*
 
-Version of 17 December 2026, in release 0.2.0 of the repository of the study (doi:10.5281/zenodo.25344372). Not peer reviewed.
+Version of 17 December 2026, in release 0.2.1 of the repository of the study (doi:10.5281/zenodo.25344371, all versions). Not peer reviewed.
 
 ## Summary in plain words
 

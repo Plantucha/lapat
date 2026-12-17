@@ -33,6 +33,8 @@ jobs:
         run: |
           python pre-statements/stamp.py --selftest
           cmp pre-statements/stamp.py klimbat/pre-statements/stamp.py
+      - name: The paper page equals its Markdown source
+        run: python paper/build_html.py --check
       - name: The 17 stamped texts (checksum list, time stamps, proof files)
         run: python pre-statements/stamp.py verify
       - name: Known-answer tests
