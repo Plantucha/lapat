@@ -1,10 +1,11 @@
+<!-- Copyright 2026 Michal Planicka. SPDX-License-Identifier: CC-BY-4.0 -->
 # Lapat: apnoea severity from one-hertz oximetry. Open-data fit, blind test
 
 Michal Planicka (ORCID 0009-0008-3501-3596), Tepna project
 
 *Lapat is the name of this study and of its estimator. "Lapat po dechu" is Czech for "to gasp for breath".*
 
-Private draft of 16 December 2026. Not published; no DOI yet.
+Private draft of 17 December 2026. Not published; no DOI yet.
 
 ## Summary in plain words
 
@@ -200,7 +201,7 @@ The blind side is four restricted research studies of the National Sleep Researc
 - **The unit.** A stratum is one whole study. A person with two visits is drawn with both recordings. In the family
   study the unit is the family, because its members are not independent.
 - **Terms.** The family study has non-commercial terms: it enters the tables as the others do, and no data of it
-  are shipped. This release holds figures only, of the pool and of whole cohorts.
+  are shipped. This repository holds figures only, of the pool and of whole cohorts.
 
 The recordings come from the National Sleep Research Resource [N0]. Each study is cited by the paper and the data
 record that the archive names: the Sleep Heart Health Study [N1], the Multi-Ethnic Study of Atherosclerosis [N2],
@@ -304,7 +305,7 @@ their hashes are written into the stamped pre-statement of the blind read [P3]. 
    each cohort, and the code of the read. The runner of the read refuses to start unless the stamps of that text
    verify and the code and the formula files have the hashes that the text names.
 5. One blind read by the scoring session. The author fitted the formulas and never loaded an index of a restricted
-   cohort; the scoring session ran the release code from a clean checkout and fitted nothing. The author saw pooled
+   cohort; the scoring session ran the code of the study from a clean checkout and fitted nothing. The author saw pooled
    figures only.
 
 No published network is scored on the blind pool: their training sets overlap it.
@@ -605,7 +606,7 @@ sensor, and not a diagnosis.
 The repository of this study holds the loaders, the detector and its equality check, the fit code, the frozen formula files, the
 runner of the blind read, the tests with their planted faults, and the stamped texts with their time stamps. The
 open sets are fetched from their makers; no recording is redistributed. The restricted cohorts are available from
-their archive under its agreement; this release holds pooled blind figures only, as that agreement allows, and no
+their archive under its agreement; this repository holds pooled blind figures only, as that agreement allows, and no
 row of a single recording of any set.
 
 The study is kept apart from the two projects that it uses, and it cites them. The application whose estimate is

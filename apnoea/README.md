@@ -33,6 +33,7 @@ the reference table of the first two corpora. In the comments of the code the sa
 | `checks/note9_counts.py`, `checks/note9_counts2.py` | the extra pooled counts of note 9 |
 | `checks/small_r2_patch.py` | the repairs of note 10 as a list of exact text changes |
 | `checks/small_r2_counts.py` | the pooled counts of note 10 on PSG-IPA (staged time against the signal series) |
+| `checks/ucd_check.py` | the one check of the UCD reference against the subject table of the makers (note 11); pooled figures only |
 | `estimator/est.py` | the dip detector (a port of the detector of the Tepna application) and the terms of a recording |
 | `estimator/fit.py` | the arms, the fit, the fitted object and its reader |
 | `estimator/score.py` | the measures and the bootstrap |
@@ -91,7 +92,7 @@ They need the corpora and the table folders of the work folder (`ref`, `ref-isl`
 counts only.
 
 Note 10 gives the repairs of the two small readers after the same review. `loader/ipa.py` and `loader/apsaa.py` are
-the repaired files; the readers of the first run are in the history of this folder. The tables of the two sets did
+the repaired files; the readers of the first run are not in this repository. The tables of the two sets did
 not change. The hashes in note 10 are of the files as they ran: for the two readers that is the file as it is here;
 for `tests/small_r2_kat.py`, `checks/small_r2_patch.py` and `checks/small_r2_counts.py` it is the file without its
 first two lines.

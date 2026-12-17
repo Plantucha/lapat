@@ -25,15 +25,16 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4
         with:
           node-version: "20"
-      - name: Install numpy and SciPy
+      - name: Install numpy
         run: |
           python -m pip install --upgrade pip
-          python -m pip install numpy==2.5.4
-          python -m pip install scipy==1.18.1
+          python -m pip install -r requirements.txt
       - name: Stamp tool (self-test, and the tool is the one of Klimbat 0.4.6)
         run: |
           python pre-statements/stamp.py --selftest
           cmp pre-statements/stamp.py klimbat/pre-statements/stamp.py
+      - name: The 17 stamped texts (checksum list, time stamps, proof files)
+        run: python pre-statements/stamp.py verify
       - name: Known-answer tests
         run: |
           W="$RUNNER_TEMP/lapat"; mkdir "$W"

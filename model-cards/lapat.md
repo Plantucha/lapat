@@ -1,3 +1,4 @@
+<!-- Copyright 2026 Michal Planicka. SPDX-License-Identifier: CC-BY-4.0 -->
 # Model card: Lapat (apnoea severity from a finger oximeter)
 
 Paper: [`paper/lapat-paper.md`](../paper/lapat-paper.md), a private draft. The stamped texts of the study are in [`pre-statements/`](../pre-statements/): the

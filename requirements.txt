@@ -1,0 +1,5 @@
+# The tests and the study code need Python 3.12 and numpy only (the workflow pins the same version).
+numpy==2.5.4
+# Only for paper/make_figures.py:        matplotlib
+# Only for apnoea/checks/ucd_check.py real: xlrd
+# The sleep-time arms also need Node 20 and a checkout of Klimbat v0.4.6 (see apnoea/README.md).
