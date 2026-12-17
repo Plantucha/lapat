@@ -33,10 +33,10 @@ the reference table of the first two corpora. In the comments of the code the sa
 | `checks/note9_counts.py`, `checks/note9_counts2.py` | the extra pooled counts of note 9 |
 | `checks/small_r2_patch.py` | the repairs of note 10 as a list of exact text changes |
 | `checks/small_r2_counts.py` | the pooled counts of note 10 on PSG-IPA (staged time against the signal series) |
-| `estimator/est.py` | the dip detector (a port of the detector of the released oximeter code) and the terms of a recording |
+| `estimator/est.py` | the dip detector (a port of the detector of the Tepna application) and the terms of a recording |
 | `estimator/fit.py` | the arms, the fit, the fitted object and its reader |
 | `estimator/score.py` | the measures and the bootstrap |
-| `estimator/sarm.py`, `estimator/sarm.mjs` | the sleep-time terms; the wrapper that gets estimated sleep hours from the released oximeter formula |
+| `estimator/sarm.py`, `estimator/sarm.mjs` | the sleep-time terms; the wrapper that gets estimated sleep hours from the oximeter formula of Klimbat 0.4.6 |
 | `estimator/run_fit.py` | the fit-side run, with its start gates (stamped text, pinned tables, one run only) |
 | `estimator/est_eq.py`, `est_eq2.py`, `est_ref.mjs`, `est_diag.py` | the equality check of the port against the detector that it ports |
 | `estimator/est_pn.mjs`, `est_pn_cmp.py`, `sarm_sum.py` | pooled side checks: the whole-night routine against the port's parts; counts of the sleep-hours run |

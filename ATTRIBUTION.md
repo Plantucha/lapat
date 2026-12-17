@@ -13,6 +13,15 @@ are in the reference list of the paper.
 
 In no fit, read only for the spread between scorers: PSG-IPA (CC BY 4.0, doi:10.13026/esx0-nw71).
 
+In no fit, read as a test set only, with no figure of it in the paper: APSAA (doi:10.5281/zenodo.14096541;
+Gonzalez-Martinez et al., EURASIP J Audio Speech Music Process 2025, doi:10.1186/s13636-025-00410-9). Its record
+carries an open licence field, and its description limits use to academic purposes with no redistribution; it is
+treated under the narrower terms.
+
+The Dublin database and PSG-IPA come from the PhysioNet archive: Goldberger AL, Amaral LAN, Glass L, et al.
+PhysioBank, PhysioToolkit, and PhysioNet: components of a new research resource for complex physiologic signals.
+Circulation 2000;101(23):e215-e220.
+
 ## Evaluated on, never fitted
 
 The blind figures rest on four studies of the National Sleep Research Resource, which no formula was fitted on:

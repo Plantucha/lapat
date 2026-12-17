@@ -129,7 +129,6 @@ stager was fitted on two of the three open sets used here; every figure that thi
 | St. Vincent's University Hospital / University College Dublin Sleep Apnea Database (UCD) [D1] | 25 | 2 / 10 / 6 / 7 | ODC-By 1.0 | fit, one fold |
 | iSLEEPS, first and second release [D2, D3] | 95 | 14 / 17 / 26 / 38 | CC BY 4.0 | fit, one fold |
 | PSG-Audio [D4] | 285 | 3 / 7 / 32 / 243 | CC BY 4.0 | fit, one fold |
-| PSG-IPA [D5] | 5 recordings, 12 scorers | | CC BY 4.0 | spread between scorers only |
 
 The fit side holds 405 recordings from three sites. It is severe: 288 of the 405 have an index of 30 or over, and
 285 of the 405 come from one set. PSG-Audio is a split-night set; only the diagnostic part of each night, about four
@@ -139,11 +138,13 @@ years old, 21 men and 4 women. The reference tables of iSLEEPS and PSG-Audio car
 iSLEEPS has two releases that share recordings. The second release is the base; a first-release recording is added
 only if no second-release recording has the same data fingerprint.
 
-**Sets left out, and why.** A set of audio polygraphy recordings (32 recordings with events and no sleep stages) was
+**Sets left out, and why.** The APSAA set of audio polygraphy recordings [D6] (events and no sleep stages) was
 read as a test set against the secondary reference only. Its record carries an open licence field, but its
 description limits use to academic purposes with no redistribution, and the age range of its subjects is not
 published. I report no figure of it. One further open set was considered as a fourth fold and was not fetched. One
-set whose only data file is a serialised program object was not opened, for safety.
+set whose only data file is a serialised program object was not opened, for safety. PSG-IPA [D5] (CC BY 4.0), a
+small set in which twelve scorers scored each recording, was kept for the spread between human scorers only: no
+estimator is scored on it, and that spread is not tabled in this paper.
 
 ### 2.2 The reference index
 
@@ -617,7 +618,7 @@ its version of 14 December 2026, checks each against a pinned checksum, and does
 This work exists because other people recorded, scored and shared their data. I thank the creators and the
 participants of the open sets: the St. Vincent's University Hospital / University College Dublin Sleep Apnea
 Database [D1], iSLEEPS [D2, D3], PSG-Audio [D4] and PSG-IPA [D5]. Each is cited in the references and listed with its
-licence in section 2.1.
+licence in section 2.1. The Dublin database and PSG-IPA come from the PhysioNet archive [D0].
 
 The four studies of the blind side ask for these texts, given here word for word.
 
@@ -701,7 +702,10 @@ from a reference agrees with the text that was read.
 Data: [D1] UCD database, doi:10.13026/C26C7D. [D2] iSLEEPS, first release, doi:10.5281/zenodo.14873844. [D3]
 iSLEEPS, second release, doi:10.6084/m9.figshare.29253068.v2. [D4] PSG-Audio, doi:10.11922/sciencedb.00345;
 Korompili G, et al., Sci Data 2021;8:197, doi:10.1038/s41597-021-00977-w. [D5] PSG-IPA, doi:10.13026/esx0-nw71;
-Alvarez-Estevez D, Rijsman RM, PLOS ONE 2022;17(9):e0275530.
+Alvarez-Estevez D, Rijsman RM, PLOS ONE 2022;17(9):e0275530. [D6] APSAA, doi:10.5281/zenodo.14096541;
+Gonzalez-Martinez et al., EURASIP J Audio Speech Music Process 2025, doi:10.1186/s13636-025-00410-9. [D0] The
+archive of [D1] and [D5]: Goldberger AL, Amaral LAN, Glass L, et al. PhysioBank, PhysioToolkit, and PhysioNet:
+components of a new research resource for complex physiologic signals. Circulation 2000;101(23):e215-e220.
 
 Archive and studies of the blind side, as the archive asks:
 
