@@ -29,7 +29,7 @@ fails = []
 def ck(name, got, want, tol=None):
     global checks
     checks += 1
-    if tol is not None and got is not None and want is not None:
+    if tol is not None and got is not None and want is not None and not isinstance(got, str):
         ok = abs(got - want) <= tol
     else:
         ok = got == want
@@ -48,6 +48,43 @@ def raises(name, exc, fn):
         fails.append('%s: raised %r, want %s' % (name, e, exc.__name__))
         return
     fails.append('%s: no error, want %s' % (name, exc.__name__))
+
+
+def report():
+    print('checks %d, failed %d (independent solver: %s)' % (checks, len(fails), globals().get('solver', 'not reached')))
+    for f in fails[:40]:
+        print('  FAIL ' + f)
+
+
+def val(fn):
+    """The value of a call of the code under test. An error is a value too (the word raised and its kind): the check
+    that asked then fails with its name and the file goes on."""
+    try:
+        return fn()
+    except Exception as e:                      # noqa: BLE001
+        return 'raised %s' % type(e).__name__
+
+
+def need(name, fn):
+    """A value that later checks need. An error is a failed check with this name; the file then ends with its report."""
+    global checks
+    checks += 1
+    try:
+        return fn()
+    except Exception as e:                      # noqa: BLE001
+        fails.append('%s: raised %r, and the checks after it need its value' % (name, e))
+        report()
+        sys.exit(1)
+
+
+def stopped(kind, err, tb):
+    """An error that stops this file: the checks that failed before it are printed first, then the error. Status 1."""
+    report()
+    print('  STOPPED on an error of the kind %s: the checks after it did not run' % kind.__name__)
+    sys.__excepthook__(kind, err, tb)
+
+
+sys.excepthook = stopped
 
 
 E1 = math.e - 1
@@ -70,8 +107,8 @@ rows = [{'id': 'a1', 'set': 'A', 'ref': 0.0, 'odi3u_rate': 0.0},
         {'id': 'b2', 'set': 'B', 'ref': math.expm1(3), 'odi3u_rate': 0.0},
         {'id': 'b3', 'set': 'B', 'ref': math.expm1(5), 'odi3u_rate': E1},
         {'id': 'b4', 'set': 'B', 'ref': math.expm1(5), 'odi3u_rate': E1}]
-obj, left = F.fit('A2a', rows)
-c = F.check_object(obj)
+obj, left = need('FB.fit', lambda: F.fit('A2a', rows))
+c = need('FB.object', lambda: F.check_object(obj))
 ck('FB.intercept', c[0], 1.0, 1e-9)
 ck('FB.slope', c[1], 4.0, 1e-9)
 ck('FB.seen', obj['seen_sets'], ['A', 'B'])
@@ -117,7 +154,7 @@ ck('FD.rowset.other', F.predict(obj, 'C', {'set': 'C', 'odi3u_rate': 0.0}), E1, 
 # FE. Rows that cannot enter; fits that are not possible.
 rows2 = rows + [{'id': 'x1', 'set': 'B', 'ref': None, 'odi3u_rate': 1.0},
                 {'id': 'x2', 'set': 'B', 'ref': 4.0, 'odi3u_rate': None}]
-obj2, left2 = F.fit('A2a', rows2)
+obj2, left2 = need('FE.fit', lambda: F.fit('A2a', rows2))
 ck('FE.left', left2, {'no reference': 1, 'no term odi3u_rate': 1})
 ck('FE.same', obj2['hash'], obj['hash'])
 raises('FE.singular', F.ObjectError, lambda: F.fit('A2a', [dict(r, odi3u_rate=2.0) for r in rows]))
@@ -138,7 +175,7 @@ for k in range(60):
 obj4, _ = F.fit('A2b', rows4)
 for k, (g, w) in enumerate(zip(F.check_object(obj4), TRUE)):
     ck('FF.coef%d' % k, g, w, 1e-7)
-est, objs = F.leave_one_set_out('A2b', rows4)
+est, objs = need('FF.leave-one-set-out', lambda: F.leave_one_set_out('A2b', rows4))
 ck('FF.count', len(est), 60)
 ck('FF.maxerr', max(abs(est[r['id']] - r['ref']) for r in rows4), 0.0, 1e-5)
 ck('FF.seen.U', objs['U']['seen_sets'], ['I', 'P'])
@@ -229,7 +266,7 @@ ck('SE.measures.bias', m['bias'], (6 - 6 + 1 - 3) / 4, 1e-12)
 ck('SF.p2.5', S.percentile([5, 1, 4, 2, 3], 2.5), 1.1, 1e-12)
 ck('SF.p97.5', S.percentile([5, 1, 4, 2, 3], 97.5), 4.9, 1e-12)
 ck('SF.p50', S.percentile([5, 1, 4, 2, 3], 50), 3.0, 1e-12)
-ck('SF.p100', S.percentile([5, 1, 4, 2, 3], 100), 5.0, 1e-12)
+ck('SF.p100', val(lambda: S.percentile([5, 1, 4, 2, 3], 100)), 5.0, 1e-12)
 ck('SF.empty', S.percentile([], 50), None)
 
 # SG. Bootstrap.
@@ -293,6 +330,8 @@ for unpaired in ([(20, None, 30)], [(None, 33, 30)], [(20, 33, None)], [(20, flo
         ck('SJ.unpaired.%r' % (unpaired,), 'accepted', 'refused')
     except ValueError:
         ck('SJ.unpaired.%r' % (unpaired,), 'refused', 'refused')
+    except Exception as e:                      # another error is a failed check, not a stop of this file
+        ck('SJ.unpaired.%r' % (unpaired,), 'raised %s' % type(e).__name__, 'refused')
 ck('SJ.answer.yes', S.answer(0.01), 'yes')
 ck('SJ.answer.zero', S.answer(0.0), 'no')
 ck('SJ.answer.no', S.answer(-0.2), 'no')
@@ -343,7 +382,5 @@ ck('SI.keep.zero', S.keep_or_drop([{'low': 0.0}, {'low': 1.0}]), 'keep')
 ck('SI.keep.none', S.keep_or_drop([{'low': None}, {'low': 1.0}]), 'keep')
 ck('SI.keep.empty', S.keep_or_drop([]), 'keep')
 
-print('checks %d, failed %d (independent solver: %s)' % (checks, len(fails), solver))
-for f in fails[:40]:
-    print('  FAIL ' + f)
+report()
 sys.exit(1 if fails else 0)

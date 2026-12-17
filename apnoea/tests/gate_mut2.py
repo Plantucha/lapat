@@ -22,6 +22,8 @@ FAULTS = [
     ('no-stop-for-the-word', "    if b'%s' in data.lower():\n" % W, "    if False:\n"),
     ('the-word-in-small-letters-only', "    if b'%s' in data.lower():\n" % W, "    if b'%s' in data:\n" % W),
     ('the-word-as-a-whole-word-only', "    if b'%s' in data.lower():\n" % W, "    if b' %s.' in data.lower() or b' %s\\n' in data.lower():\n" % (W, W)),
+    ('the-marker-before-the-stamp-gate', "        ok, why, sha = stamp_gate(stamp_tool, text)\n",
+     "        claim_once(root, 'made-up')\n        ok, why, sha = stamp_gate(stamp_tool, text)\n"),
 ]
 
 

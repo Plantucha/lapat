@@ -4,6 +4,8 @@
 # Usage: python3 -I -B -u gate_mut.py <folder of run_fit.py> <release root> <gate_kat.py> <work dir (made new)>
 # Each fault gets its own folder with a copy of every .py file of the first folder and the changed run_fit.py.
 # Reads no recording and no reference.
+# A fault counts as caught only when the test file ran to its end and named a failed check. A test file that only
+# stopped (an error, a time limit) is no catch: it is printed as NOT A CLEAN CATCH and the status is 1.
 import glob
 import os
 import shutil
@@ -56,10 +58,12 @@ for name, old, new in FAULTS:
     open(os.path.join(d, 'run_fit.py'), 'w').write(src.replace(old, new))
     rc, out = kat(d, os.path.join(d, 'w'))
     failed = [x.strip() for x in out.splitlines() if x.strip().startswith('FAILED:')]
-    if rc != 0:
+    if rc != 0 and failed:
         caught += 1
-        print('  caught: %s (%s)' % (name, ('%d checks failed; first: %s' % (len(failed), failed[0][8:90])) if failed else 'the test file stopped'))
+        print('  caught: %s (%d checks failed; first: %s)' % (name, len(failed), failed[0][8:110]))
+    elif rc != 0:
+        print('  NOT A CLEAN CATCH: %s (the test file stopped with status %d and named no failed check)' % (name, rc))
     else:
         print('  MISSED: %s' % name)
 print('gate_mut: %d faults, %d caught, %d not applied' % (len(FAULTS), caught, unusable))
-sys.exit(0 if caught == len(FAULTS) else 1)
+sys.exit(0 if caught == len(FAULTS) and unusable == 0 else 1)

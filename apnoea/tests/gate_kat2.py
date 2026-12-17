@@ -4,7 +4,7 @@
 # not there, a text that is not there, a text outside the folder of the stamp tool, a text with the word of an
 # unfinished text. Written after the fifth review (its minor point 1). Uses the REAL stamp tool of the repository.
 # Usage: python3 -I -B gate_kat2.py <folder of run_fit.py> <release root> <work dir (made new)>
-# Reads no recording and no reference. The real mode of `main` is called only with a study root that is not there.
+# Reads no recording and no reference. The real mode of `main` is called only with a made-up study root that is empty.
 import contextlib
 import hashlib
 import io
@@ -100,18 +100,22 @@ if clean:
     got = gate(tool2, p)
     ck('the same made-up text without the word gets past that stop', got[0] is False and str(got[1]).startswith('the stamp tool does not verify the text'))
 
-    # `main` in the real mode, with a study root that is not there: it must stop at the stamp gate with these words
+    # `main` in the real mode, with a made-up study root that is there and empty: it must stop at the stamp gate with
+    # these words, and it must write nothing into that root (the marker of a started run is written after the gates)
     sleep_ok = os.path.join(work, 'sleep-ok.jsonl')
     with open(sleep_ok, 'w') as f:
         f.write(json.dumps({'header': True, 'hashes': R.STAGER_SHA256, 'node': 'v0'}) + '\n')
         f.write(json.dumps({'name': 'made-up__a-1.json', 'est_sleep_h': 5.0, 'scored_epochs': 900, 'epochs': 960, 'valid': 0.9}) + '\n')
+
+    study = os.path.join(work, 'made-up-study-root')
+    os.makedirs(study)
 
     def real(tool_path, text_path):
         buf = io.StringIO()
         out = os.path.join(work, 'out')
         try:
             with contextlib.redirect_stdout(buf):
-                rc = R.main(['run_fit.py', 'real', os.path.join(work, 'no-study-root'), out, tool_path, text_path, sleep_ok])
+                rc = R.main(['run_fit.py', 'real', study, out, tool_path, text_path, sleep_ok])
         except Exception:                                    # noqa: BLE001
             rc = 99
         return rc, buf.getvalue().strip(), os.path.exists(out)
@@ -123,7 +127,7 @@ if clean:
        real(tool, os.path.join(pre, 'no-such-text.md')) == (2, 'stop: the text is not there', False))
     ck('real mode, a stamped text outside the folder of the stamp tool: stop at the stamp gate, nothing written',
        real(tool, os.path.join(c1, name)) == (2, 'stop: the text is not in the folder of the stamp tool', False))
-    ck('no marker of a started run was made', not os.path.exists(os.path.join(work, 'no-study-root')))
+    ck('no marker of a started run was made: the made-up study root is still empty', os.path.isdir(study) and os.listdir(study) == [])
 
 print('checks %d, failed %d' % (n_ok + len(bad), len(bad)))
 for b in bad:

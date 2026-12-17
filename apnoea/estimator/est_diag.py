@@ -3,9 +3,11 @@
 # SPDX-License-Identifier: Apache-2.0
 """est_diag.py -- label-free look at the artifact gate on the prepared stored series (pooled counts per folder), and
 the power check of the equality rule on the stored series: faulty ports must differ from the shipped reference.
-Usage: python3 -I -B est_diag.py <est dir>    Reads no reference index. Prints no record name."""
+Usage: python3 -I -B est_diag.py <est dir>    Reads no reference index. Prints no record name.
+Status 1 when a faulty port is not found different."""
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -115,5 +117,9 @@ for name, old, new in faults:
     r = subprocess.run([sys.executable, '-I', '-B', os.path.join(d, 'est_eq.py'), 'cmp', d], capture_output=True, text=True)
     last = r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr.strip()[-200:]
     print('  %-16s rc %d  %s' % (name, r.returncode, last))
-    found += 1 if r.returncode != 0 else 0
+    # found: the comparison ran to its end and gave fewer equal series than series (an error in a stage is no find)
+    found += 1 if r.returncode == 1 and re.match(r'RESULT: \d+ of \d+ series equal$', last) else 0
 print('faulty ports found different: %d of %d' % (found, len(faults)))
+if found != len(faults):
+    print('stop: a faulty port was not found different: the equality check has no power for it on these series')
+    sys.exit(1)

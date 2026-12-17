@@ -26,6 +26,31 @@ def ck(name, cond):
         bad.append(name)
 
 
+def report():
+    print('sarm_kat: %d checks pass, %d fail' % (n_ok, len(bad)))
+    for b in bad:
+        print('  FAILED:', b)
+
+
+def val(fn):
+    """The value of a call of the code under test. An error is a value too (the word raised and its kind): the check
+    that asked then fails with its name and the file goes on."""
+    try:
+        return fn()
+    except Exception as e:                      # noqa: BLE001
+        return 'raised %s' % type(e).__name__
+
+
+def stopped(kind, err, tb):
+    """An error that stops this file: the checks that failed before it are printed first, then the error. Status 1."""
+    report()
+    print('  STOPPED on an error of the kind %s: the checks after it did not run' % kind.__name__)
+    sys.__excepthook__(kind, err, tb)
+
+
+sys.excepthook = stopped
+
+
 def close(a, b, tol=1e-9):
     return a is not None and b is not None and abs(a - b) <= tol
 
@@ -37,13 +62,13 @@ ck('hand case burden', close(t['burden_u_s'], 10.0 * 8 / 6))
 ck('measured hours scale', close(S.s_terms(4, 6.0, 3600, 2.0)['burden_u_s'], 3.0))
 ck('sleep 1.99 has none', S.s_terms(30, 10.0, 28800, 1.99) == NONE)
 ck('sleep 2.0 has one', S.s_terms(30, 10.0, 28800, 2.0)['odi3u_s'] == 15.0)
-ck('sleep None', S.s_terms(30, 10.0, 28800, None) == NONE)
-ck('sleep nan', S.s_terms(30, 10.0, 28800, float('nan')) == NONE)
-ck('sleep inf', S.s_terms(30, 10.0, 28800, float('inf')) == NONE)
+ck('sleep None', val(lambda: S.s_terms(30, 10.0, 28800, None)) == NONE)
+ck('sleep nan', val(lambda: S.s_terms(30, 10.0, 28800, float('nan'))) == NONE)
+ck('sleep inf', val(lambda: S.s_terms(30, 10.0, 28800, float('inf'))) == NONE)
 ck('59 measured s', S.s_terms(3, 1.0, 59, 5.0) == NONE)
 ck('60 measured s', S.s_terms(3, 1.0, 60, 5.0)['odi3u_s'] == 0.6)
-ck('no count', S.s_terms(None, 1.0, 28800, 5.0) == NONE)
-ck('no measured', S.s_terms(3, 1.0, None, 5.0) == NONE)
+ck('no count', val(lambda: S.s_terms(None, 1.0, 28800, 5.0)) == NONE)
+ck('no measured', val(lambda: S.s_terms(3, 1.0, None, 5.0)) == NONE)
 t = S.s_terms(8, None, 28800, 4.0)
 ck('burden absent keeps rate', t['odi3u_s'] == 2.0 and t['burden_u_s'] is None)
 ck('tie goes up 0.25', S.s_terms(1, 0.0, 28800, 4.0)['odi3u_s'] == 0.3)
@@ -58,7 +83,7 @@ ck('not marked psga', S.marked('psga') is False)
 ck('not marked apsaa', S.marked('apsaa') is False)
 
 # --- one line of the sleep-hours file
-LINE = {'name': 'x.json', 'est_sleep_h': 5.5, 'scored_epochs': 700, 'epochs': 720, 'valid': 0.9, 'pulse_used': True}
+LINE = {'name': 'x.json', 'est_sleep_h': 5.5, 'scored_epochs': 700, 'epochs': 720, 'valid': 0.9, 'pulse_given': True}
 ck('line: hours', S.sleep_hours(LINE) == 5.5)
 ck('line: refused by the wrapper', S.sleep_hours(dict(LINE, refused='wrapper: under one hour of series')) is None)
 ck('line: refused with hours left in', S.sleep_hours(dict(LINE, refused='')) is None)
@@ -67,8 +92,8 @@ ck('line: 119 epochs', S.sleep_hours(dict(LINE, epochs=119)) is None)
 ck('line: 120 epochs', S.sleep_hours(dict(LINE, epochs=120)) == 5.5)
 ck('line: valid 0.499', S.sleep_hours(dict(LINE, valid=0.499)) is None)
 ck('line: valid 0.5', S.sleep_hours(dict(LINE, valid=0.5)) == 5.5)
-ck('line: no epochs field', S.sleep_hours({k: v for k, v in LINE.items() if k != 'epochs'}) is None)
-ck('line: no valid field', S.sleep_hours({k: v for k, v in LINE.items() if k != 'valid'}) is None)
+ck('line: no epochs field', val(lambda: S.sleep_hours({k: v for k, v in LINE.items() if k != 'epochs'})) is None)
+ck('line: no valid field', val(lambda: S.sleep_hours({k: v for k, v in LINE.items() if k != 'valid'})) is None)
 ck('line: nan hours', S.sleep_hours(dict(LINE, est_sleep_h=float('nan'))) is None)
 ck('line: text hours', S.sleep_hours(dict(LINE, est_sleep_h='5.5')) is None)
 ck('line: true is no number', S.sleep_hours(dict(LINE, est_sleep_h=True)) is None)
@@ -132,7 +157,5 @@ try:
 except ValueError:
     ck('taken fixed name refused', True)
 
-print('sarm_kat: %d checks pass, %d fail' % (n_ok, len(bad)))
-for b in bad:
-    print('  FAILED:', b)
+report()
 sys.exit(1 if bad else 0)

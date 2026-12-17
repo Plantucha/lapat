@@ -50,6 +50,7 @@ jobs:
           python -I -B $A/gate_kat2.py $E "$W/root" "$W/g2"
           python -I -B -u $A/sarm_node_kat.py $E/sarm.mjs klimbat "$W/sn"
           python -I -B $A/blind_kat.py apnoea/blind
+          python -I -B apnoea/checks/ucd_check.py selftest
       - name: Fault lists (each planted fault must be caught)
         run: |
           W="$RUNNER_TEMP/lapat"

@@ -60,11 +60,13 @@ for name, old, new in FAULTS:
     open(p, 'w').write(src.replace(old, new))
     try:
         r = subprocess.run([sys.executable, '-I', '-B', kat_path, p, fit_path], capture_output=True, text=True, timeout=120)
-        rc = r.returncode
+        rc, out = r.returncode, r.stdout
     except subprocess.TimeoutExpired:
-        rc = 99
-    if rc != 0:
+        rc, out = 99, ''
+    if rc != 0 and any(x.strip().startswith('FAILED:') for x in out.splitlines()):
         caught += 1
+    elif rc != 0:
+        print('  NOT A CLEAN CATCH (the test file stopped with status %d and named no failed check): %s' % (rc, name))
     else:
         print('  MISSED:', name)
 print('sarm_mut: %d faults, %d caught' % (len(FAULTS), caught))

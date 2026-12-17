@@ -164,7 +164,10 @@ OTHER[sorted(OTHER)[0]] = '0' * 64
 def sleep_file(tag, lines):
     p = os.path.join(work, 'sleep-%s.jsonl' % tag)
     open(p, 'w').write(''.join(x + '\n' for x in lines))
-    got, head = R.load_sleep(p)
+    try:
+        got, head = R.load_sleep(p)
+    except Exception as e:      # an error of the reader is a value: the check that asked then fails with its name
+        return 'raised %s' % type(e).__name__, None
     return R.stager_gate(head)[0], got
 
 

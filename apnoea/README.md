@@ -33,7 +33,7 @@ the reference table of the first two corpora. In the comments of the code the sa
 | `checks/note9_counts.py`, `checks/note9_counts2.py` | the extra pooled counts of note 9 |
 | `checks/small_r2_patch.py` | the repairs of note 10 as a list of exact text changes |
 | `checks/small_r2_counts.py` | the pooled counts of note 10 on PSG-IPA (staged time against the signal series) |
-| `checks/ucd_check.py` | the one check of the UCD reference against the subject table of the makers (note 11); pooled figures only |
+| `checks/ucd_check.py` | the one check of the UCD reference against the subject table of the makers (note 11); its report holds pooled figures and some figures of single recordings (the largest difference of a pair for each quantity that it compares, the lowest and the highest age), and it names no recording |
 | `estimator/est.py` | the dip detector (a port of the detector of the Tepna application) and the terms of a recording |
 | `estimator/fit.py` | the arms, the fit, the fitted object and its reader |
 | `estimator/score.py` | the measures and the bootstrap |
@@ -169,6 +169,20 @@ session that fitted nothing. Its result text holds the pooled tables of the run 
 
     python3 -I -B apnoea/tests/blind_kat.py apnoea/blind
     python3 -I -B apnoea/tests/blind_mut.py apnoea/blind apnoea/estimator apnoea/tests/blind_kat.py
+
+Three limits of the runner, which the stamped texts fix as it is:
+
+- Two self-checks of its synthetic mode cannot fail for the fault that they name. The check that the
+  recommendation follows from the printed limits calls the same function as the runner. The check that the
+  primary intervals are wider than 95 % ones also passes when the two levels are equal. The known-answer test
+  covers both points with code of its own: it has the recommendation for five made-up cases and reads the level of
+  the primary tests from the tables. The fault list holds a fault for each point (the primary tests at the 95 %
+  level; a bias condition that always holds), and the known-answer test finds both.
+- A group with fewer than 10 recordings gets no measure, but counts of it are printed: the head line gives the
+  count of the recordings that enter, the table of the recordings left out before any estimate gives a count for
+  each cohort and reason, and the columns "left out" give counts. The size of a small group can follow from
+  these counts. In the read of 16 December 2026 no group had fewer than 10 recordings.
+- The limits of agreement are computed over recordings: two visits of one person enter as two recordings.
 
 `objects/` holds the six objects of the fit-side run, as that run wrote them; the result text of the fit side lists
 their hashes. The blind read uses five of them (it has no arm with a sleep-time term).

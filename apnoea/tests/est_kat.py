@@ -19,12 +19,37 @@ fails = []
 def ck(name, got, want, tol=None):
     global checks
     checks += 1
-    if tol is not None and got is not None and want is not None:
+    if tol is not None and got is not None and want is not None and not isinstance(got, str):
         ok = abs(got - want) <= tol
     else:
         ok = got == want
     if not ok:
         fails.append('%s: got %r, want %r' % (name, got, want))
+
+
+def report():
+    print('checks %d, failed %d' % (checks, len(fails)))
+    for f in fails[:40]:
+        print('  FAIL ' + f)
+
+
+def val(fn):
+    """The value of a call of the code under test. An error is a value too (the word raised and its kind): the check
+    that asked then fails with its name and the file goes on."""
+    try:
+        return fn()
+    except Exception as e:                      # noqa: BLE001
+        return 'raised %s' % type(e).__name__
+
+
+def stopped(kind, err, tb):
+    """An error that stops this file: the checks that failed before it are printed first, then the error. Status 1."""
+    report()
+    print('  STOPPED on an error of the kind %s: the checks after it did not run' % kind.__name__)
+    sys.__excepthook__(kind, err, tb)
+
+
+sys.excepthook = stopped
 
 
 def dip(depth, hold):
@@ -190,9 +215,9 @@ ck('L.6.38', E.to_fixed(5.8 * 1.1), 6.4)
 ck('M.t90.half', E.time_under_90([96] * 100 + [89] * 100), 50.0, 1e-12)
 ck('M.t90.at90', E.time_under_90([90] * 100), 0.0, 1e-12)
 ck('M.t90.short', E.time_under_90([89] * 59), None)
-ck('M.delta.2', E.delta_index([96] * 12 + [94] * 12 + [96] * 12), 2.0, 1e-12)
-ck('M.delta.gap', E.delta_index([96] * 12 + [94] * 5 + [None] * 7 + [96] * 12 + [95] * 12), 1.0, 1e-12)
-ck('M.delta.six', E.delta_index([96] * 12 + [94] * 6 + [None] * 6 + [96] * 12 + [95] * 12), 5 / 3, 1e-12)
+ck('M.delta.2', val(lambda: E.delta_index([96] * 12 + [94] * 12 + [96] * 12)), 2.0, 1e-12)
+ck('M.delta.gap', val(lambda: E.delta_index([96] * 12 + [94] * 5 + [None] * 7 + [96] * 12 + [95] * 12)), 1.0, 1e-12)
+ck('M.delta.six', val(lambda: E.delta_index([96] * 12 + [94] * 6 + [None] * 6 + [96] * 12 + [95] * 12)), 5 / 3, 1e-12)
 ck('M.delta.none', E.delta_index([96] * 12), None)
 ev = [{'start': 0, 'end_raw': 3, 'baseline': 95}]
 ck('M.burden.clamp', E.hypoxic_burden([92, 96, 93] + [96] * 57, [95] * 60, ev, 60), 5.0, 1e-12)
@@ -291,7 +316,5 @@ sp, pp = E.prepare([89.5, 90.5, 91.49999, 29.5 + 60, 99.5, 100.5], [29.5, 30.4, 
 ck('U.spo2', sp, [90, 91, 91, 90, 100, None])
 ck('U.pulse', pp, [30, 30, 221, 220, 1, 2])
 
-print('checks %d, failed %d' % (checks, len(fails)))
-for f in fails[:40]:
-    print('  FAIL ' + f)
+report()
 sys.exit(1 if fails else 0)

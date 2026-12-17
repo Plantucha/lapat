@@ -34,6 +34,31 @@ def ok(name, cond):
     OUT.append((name, bool(cond)))
 
 
+def count_cells(text, skip=('left out',)):
+    """The cells of the tables of `text` that hold a digit: a figure or a whole count. Not looked at: the words of a
+    small group ('under 10'), the names of the arms, the label columns, and the columns of `skip`."""
+    labels = ('test', 'arm', 'split', 'cohort', 'group', 'reason', 'answer', 'stratum left out')
+    out = []
+    head = None
+    for ln in text.split('\n'):
+        if not ln.startswith('|'):
+            head = None
+            continue
+        cells = [c.strip() for c in ln.strip().strip('|').split('|')]
+        if head is None:
+            head = cells
+            continue
+        if set(ln) <= set('|- '):
+            continue
+        for h, c in zip(head, cells):
+            if h in labels or h.startswith('arm, against') or h in skip:
+                continue
+            rest = re.sub(r'\bA[0-9][A-Za-z0-9-]*', '', c.replace('not printed (under 10 recordings)', '').replace('under 10', ''))
+            if re.search(r'\d', rest):
+                out.append((h, c))
+    return out
+
+
 def close(a, b, tol=1e-9):
     return a is not None and b is not None and abs(a - b) <= tol
 
@@ -334,6 +359,9 @@ def part_run():
     ok('tables: with under 10 recordings in all, the primary block has the answers and the recommendation and no figure and no count',
        not re.search(r'\d\.\d\d', block) and block.count('not printed (under 10 recordings)') == 3
        and block.count('| under 10 | under 10 |') == 2 and 'on the under 10 recordings' in block and 'Recommended by rule 8.5: **' in block)
+    ok('tables: with under 10 recordings in all, no cell of a table holds a figure or a whole count (the columns "left out" '
+       'are not looked at: they hold counts)', count_cells(block) == [] and count_cells(after) == [] and len(count_cells(after, skip=())) > 0)
+    ok('tables: with enough recordings the same look finds the counts and the figures', len(count_cells('\n'.join(T))) > 100)
     full = '\n'.join(T[T.index('## Primary tests (rule 8.4) and the recommendation (rule 8.5)'):T.index('## Figures against the primary reference (descriptive)')])
     ok('tables: with enough recordings the primary block has its intervals and its bias figures',
        'not printed' not in full and 'under 10' not in full and len(re.findall(r'\d\.\d\d', full)) >= 8)
@@ -459,8 +487,11 @@ def part_real():
         kw.setdefault('stamp_pin', pin)
         kw.setdefault('object_pin', opin)
         buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
-            rc = RB.real_mode(table_path, od, out, tool, text_path, marker, n_boot=40, **kw)
+        try:
+            with contextlib.redirect_stdout(buf):
+                rc = RB.real_mode(table_path, od, out, tool, text_path, marker, n_boot=40, **kw)
+        except Exception as e:      # an error out of the real mode is a value: the check that asked then fails with its name
+            return 99, 'error: %s' % type(e).__name__, os.path.exists(os.path.join(marker, RB.MARKER)), os.path.exists(out), marker, out
         return rc, buf.getvalue().strip(), os.path.exists(os.path.join(marker, RB.MARKER)), os.path.exists(out), marker, out
 
     def stopped(got, words):
@@ -516,15 +547,23 @@ def part_real():
 
 
 def main():
-    part_files()
-    part_tests()
-    part_run()
-    part_real()
+    stop = ''
+    try:
+        part_files()
+        part_tests()
+        part_run()
+        part_real()
+    except Exception as e:      # the checks that failed before the stop are still printed; the status is 1
+        import traceback
+        traceback.print_exc()
+        stop = type(e).__name__
     for name, cond in OUT:
         print('%s: %s' % ('ok  ' if cond else 'FAIL', name))
     bad = sum(1 for _, c in OUT if not c)
+    if stop:
+        print('STOPPED on an error of the kind %s: the checks after it did not run' % stop)
     print('checks %d, failed %d' % (len(OUT), bad))
-    return 0 if bad == 0 and OUT else 1
+    return 0 if bad == 0 and OUT and not stop else 1
 
 
 if __name__ == '__main__':

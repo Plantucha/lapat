@@ -315,7 +315,8 @@ No published network is scored on the blind pool: their training sets overlap it
 Measures for each arm, per set and pooled: Spearman rank correlation; mean bias (estimate minus reference) and
 limits of agreement; median absolute error; agreement of the four bands (kappa with linear weights); sensitivity and
 specificity at a reference of 15 per hour. A pooled figure is the measure on all recordings together, not a mean of
-per-set figures. Intervals are percentile limits of a bootstrap with 2,000 resamples and a fixed seed, drawn within
+per-set figures. The limits of agreement are computed over recordings: two visits of one
+person enter as two independent recordings. Intervals are percentile limits of a bootstrap with 2,000 resamples and a fixed seed, drawn within
 each set; a comparison of two arms uses the same resamples for both.
 
 On the fit side the unit is the recording and the level is 95 %. On the blind side the unit is the person (in the

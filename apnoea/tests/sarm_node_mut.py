@@ -3,6 +3,7 @@
 # sarm_node_mut.py -- faults put into sarm.mjs one at a time; each must make sarm_node_kat.py fail.
 # Usage: python3 -I -B -u sarm_node_mut.py <sarm.mjs> <release root> <sarm_node_kat.py> <work dir (made new)>
 import os
+import shutil
 import subprocess
 import sys
 
@@ -71,15 +72,19 @@ for name, old, new in FAULTS:
     os.makedirs(d)
     p = os.path.join(d, 'sarm.mjs')
     open(p, 'w').write(src.replace(old, new))
+    shutil.copy(os.path.join(os.path.dirname(os.path.abspath(src_path)), 'sarm_sum.py'), d)   # the test runs it beside the wrapper
     try:
         r = subprocess.run([sys.executable, '-I', '-B', kat_path, p, root, os.path.join(d, 'w')], capture_output=True, text=True, timeout=1500)
-        rc = r.returncode
+        rc, out = r.returncode, r.stdout
     except subprocess.TimeoutExpired:
-        rc = 99
-    if rc != 0:
+        rc, out = 99, ''
+    failed = [x.strip() for x in out.splitlines() if x.strip().startswith('FAILED:')]
+    if rc != 0 and failed:
         caught += 1
-        print('  caught: %s' % name)
+        print('  caught: %s (%d checks failed; first: %s)' % (name, len(failed), failed[0][8:110]))
+    elif rc != 0:
+        print('  NOT A CLEAN CATCH: %s (the test file stopped with status %d and named no failed check)' % (name, rc))
     else:
         print('  MISSED: %s' % name)
 print('sarm_node_mut: %d faults, %d caught, %d not applied' % (len(FAULTS), caught, unusable))
-sys.exit(0 if caught == len(FAULTS) else 1)
+sys.exit(0 if caught == len(FAULTS) and unusable == 0 else 1)

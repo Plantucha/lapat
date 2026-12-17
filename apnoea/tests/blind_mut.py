@@ -6,7 +6,9 @@
 
   python3 -I -B blind_mut.py <folder of run_blind.py> <folder of the estimator files> <blind_kat.py>
 
-Made-up rows only. A fault that the checks do not find is printed as SURVIVED and the status is 1.
+Made-up rows only. A fault that the checks do not find is printed as SURVIVED and the status is 1. A fault counts as found only when a
+check ran to its end and named a failed check: a check that only stopped (an error) is printed as NOT A CLEAN CATCH,
+and the status is 1 then too.
 """
 import os
 import shutil
@@ -89,6 +91,7 @@ FAULTS = [
     ('left out: a line for one stratum only', "    if len(strata) < 2:\n        L += ['One stratum only", "    if False:\n        L += ['One stratum only"),
     ('left out: the Q2 count cell holds the Q1 count', "_n(po['n2']), no_fig if po['n2']", "_n(po['n1']), no_fig if po['n2']"),
     ('left out: the heading names another level', "% (S.LEVEL_PRIMARY, S.LEVEL_PRIMARY), '|---|---|---|---|---|---|']", "% (95.0, 95.0), '|---|---|---|---|---|---|']"),
+    ('splits: the count of a small group is printed', "sname, arm, _n(len(pr)), _left(lf))", "sname, arm, len(pr), _left(lf))"),
 ]
 
 
@@ -101,16 +104,26 @@ def tree(src, est_dir, text):
     return d
 
 
+def named_fail(r):
+    """A check that failed and was named: status 1, a line that starts with FAIL, and the line of counts at the end."""
+    lines = [ln for ln in r.stdout.splitlines() if ln.strip()]
+    return r.returncode == 1 and bool(lines) and lines[-1].startswith('checks ') and any(ln.startswith('FAIL') for ln in lines)
+
+
 def checks_fail(d, kat):
-    """True as soon as one of the two checks ends with a status that is not 0."""
+    """('found', where) when one of the two checks names a failed check. ('stopped', where) when a check only stopped
+    (an error, another status) and none named a failed check: that is no catch. ('', '') when both pass."""
     py = [sys.executable, '-I', '-B']
-    r = subprocess.run(py + [os.path.join(d, 'blind', 'run_blind.py'), 'synthetic', os.path.join(d, 'out')], capture_output=True, text=True)
-    if r.returncode != 0:
-        return True, 'synthetic'
-    r = subprocess.run(py + [kat, os.path.join(d, 'blind')], capture_output=True, text=True)
-    if r.returncode != 0:
-        return True, 'known-answer test'
-    return False, ''
+    runs = (('synthetic', py + [os.path.join(d, 'blind', 'run_blind.py'), 'synthetic', os.path.join(d, 'out')]),
+            ('known-answer test', py + [kat, os.path.join(d, 'blind')]))
+    stopped = ''
+    for where, cmd in runs:
+        r = subprocess.run(cmd, capture_output=True, text=True)
+        if named_fail(r):
+            return 'found', where
+        if r.returncode != 0 and not stopped:
+            stopped = where
+    return ('stopped', stopped) if stopped else ('', '')
 
 
 def main(argv):
@@ -135,8 +148,11 @@ def main(argv):
         d = tree(src, est_dir, src.replace(old, new))
         failed, where = checks_fail(d, kat)
         shutil.rmtree(d)
-        if failed:
+        if failed == 'found':
             print('ok  : found by the %s: %s' % (where, name))
+        elif failed:
+            print('NOT A CLEAN CATCH (the %s stopped and named no failed check): %s' % (where, name))
+            bad += 1
         else:
             print('SURVIVED: %s' % name)
             bad += 1

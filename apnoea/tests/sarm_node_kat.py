@@ -249,6 +249,16 @@ ck('pulse list of another length: refused by the wrapper', wrapper_refused('mism
 ck('pulse list of one value: refused by the wrapper', wrapper_refused('mismatch1') and 'length' in rec['mismatch1']['refused'])
 ck('a refused series has no hours', all(x.get('est_sleep_h') is None for x in lines[1:] if 'refused' in x))
 
+# the pooled summary of the sleep-hours run (sarm_sum.py, beside the wrapper) reads the lines as the wrapper writes them
+summ = os.path.join(os.path.dirname(os.path.abspath(wrapper)), 'sarm_sum.py')
+rs = subprocess.run([sys.executable, '-I', '-B', summ, out_path], capture_output=True, text=True, timeout=300)
+n_est = sum(1 for x in lines[1:] if x.get('est_sleep_h') is not None)
+n_nop = sum(1 for x in lines[1:] if x.get('est_sleep_h') is not None and x.get('pulse_given') is False)
+want = 'ALL n=%d estimate=%d refused=%d ' % (len(lines) - 1, n_est, len(lines) - 1 - n_est)
+ck('the summary script reads the file of the wrapper: status 0, the counts of its lines, the count of series with no pulse',
+   rs.returncode == 0 and n_nop >= 1
+   and any(ln.startswith(want) and ' no_pulse=%d ' % n_nop in ln for ln in rs.stdout.splitlines()))
+
 before = open(out_path, 'rb').read() if os.path.exists(out_path) else b''
 r2 = run_wrapper(root, list_path, out_path)
 ck('an output file that exists is not written again', r2.returncode != 0 and open(out_path, 'rb').read() == before)

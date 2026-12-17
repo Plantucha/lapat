@@ -105,6 +105,8 @@ for name, old, new in M:
     os.remove(p)
     if r.returncode == 0:
         missed.append(name)
+    elif not any(x.strip().startswith('FAIL') for x in r.stdout.splitlines()):      # a stopped test file is no catch
+        missed.append('%s (NOT A CLEAN CATCH: the test file stopped with status %d and named no failed check)' % (name, r.returncode))
 print('faults %d, caught %d, missed %d, unusable %d' % (len(M), len(M) - len(missed) - len(bad), len(missed), len(bad)))
 for m in missed:
     print('  MISSED ' + m)

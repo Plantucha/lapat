@@ -18,7 +18,7 @@ for g in sorted(groups):
     ok = [r for r in rs if r.get('est_sleep_h') is not None]
     ref = [r for r in rs if r.get('est_sleep_h') is None]
     under2 = sum(1 for r in ok if r['est_sleep_h'] < 2.0)
-    nop = sum(1 for r in ok if not r['pulse_used'])
+    nop = sum(1 for r in ok if not r['pulse_given'])
     share = [r['est_sleep_h'] * 120 / r['scored_epochs'] for r in ok if r['scored_epochs']]
     allsleep = sum(1 for v in share if v >= 0.999)
     line = '%s n=%d estimate=%d refused=%d under_2h=%d no_pulse=%d all_epochs_asleep=%d' % (g, len(rs), len(ok), len(ref), under2, nop, allsleep)
