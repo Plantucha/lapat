@@ -90,6 +90,7 @@ pinned checksums, and those tables hold ids that are hashed with a key that is n
 cannot make the same bytes. `estimator/refit.py` is for that person:
 
 1. Get the three corpora of the fit side; [`ATTRIBUTION.md`](../ATTRIBUTION.md) gives the record of each.
+   `tools/corpus_digest.py <set> <folder>` tells whether your copy of a set has the bytes of the study.
 2. Make a work folder with a file `.idkey` that holds random bytes of your own, and with a folder `ucddb-events`
    that holds the 25 event files of the UCD corpus (the files whose names end in `_respevt.txt`). Set the
    environment variables above.

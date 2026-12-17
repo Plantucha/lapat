@@ -51,6 +51,7 @@ jobs:
           python -I -B -u $A/sarm_node_kat.py $E/sarm.mjs klimbat "$W/sn"
           python -I -B $A/blind_kat.py apnoea/blind
           python -I -B apnoea/checks/ucd_check.py selftest
+          python -I -B tools/corpus_digest.py selftest
       - name: Fault lists (each planted fault must be caught)
         run: |
           W="$RUNNER_TEMP/lapat"

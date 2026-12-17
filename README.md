@@ -47,7 +47,7 @@ wrist device.
 | [`model-cards/lapat.md`](model-cards/lapat.md) | The card: what the estimate is, what it needs, where it is wrong, what not to conclude. |
 | [`apnoea/`](apnoea/README.md) | The code: the readers of the reference index, the dip detector and the terms, the fit, the six frozen formula files, the runner of the one blind read, and known-answer tests with lists of planted faults. |
 | [`pre-statements/`](pre-statements/) | The stamped texts: the reference rules with their notes 1 to 11, the pre-statement of the study with the result of the fit side, the pre-statement of the blind read with its result. Each has two time stamps of time-stamp services and a proof in the Bitcoin chain. `stamp.py` checks them. |
-| [`tools/`](tools/) | `joined_root.py`, which two tests of the start gates need (see below). |
+| [`tools/`](tools/) | `joined_root.py`, which two tests of the start gates need (see below). `corpus_digest.py`, which tells whether a copy of an open set has the bytes of the study. |
 
 No recording is in this repository, and no row of a single recording. The open sets are fetched from their
 makers ([`ATTRIBUTION.md`](ATTRIBUTION.md)). The restricted cohorts come from their archive under its agreement;
@@ -80,6 +80,12 @@ The fit from the open sets needs the three corpora and the reference tables that
 (see "Repeat the fit from the open sets" in [`apnoea/README.md`](apnoea/README.md)). The blind
 read cannot be repeated without the restricted cohorts; its runner, its pre-statement and its pooled tables are
 here.
+
+`tools/corpus_digest.py` holds one digest for each open set, over the files that the loaders read. It tells
+whether a copy has the same bytes; `sources` prints the record and the layout of each set. It fetches nothing
+and it prints no file name. On 17 December 2026 each of these files of UCD and of PSG-IPA had the SHA-256 that
+PhysioNet lists, and each of these files of APSAA and of the two iSLEEPS releases had the MD5 that its host
+lists. The files of PSG-Audio were not compared with a list of its host.
 
 ## Licences
 
