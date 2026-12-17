@@ -90,8 +90,9 @@ pinned checksums, and those tables hold ids that are hashed with a key that is n
 cannot make the same bytes. `estimator/refit.py` is for that person:
 
 1. Get the three corpora of the fit side; [`ATTRIBUTION.md`](../ATTRIBUTION.md) gives the record of each.
-2. Make a work folder with a file `.idkey` that holds random bytes of your own, and with the UCD event files as
-   `loader/reftable.py` reads them. Set the environment variables above.
+2. Make a work folder with a file `.idkey` that holds random bytes of your own, and with a folder `ucddb-events`
+   that holds the 25 event files of the UCD corpus (the files whose names end in `_respevt.txt`). Set the
+   environment variables above.
 3. Write the two tables: `loader/reftable.py` with the out folder `<work folder>/ref`, and
    `loader/reftable_isl.py` with the out folder `<work folder>/ref-isl`.
 4. Run the repeat:
@@ -101,9 +102,9 @@ cannot make the same bytes. `estimator/refit.py` is for that person:
 It fits each arm again and compares the coefficients and the counts of recordings with the frozen formula files.
 It checks no stamp, writes no file and prints pooled lines only. On the work folder of the study it reads 406
 recordings (iSLEEPS 96, PSG-Audio 285, UCD 25) and reports every arm equal, on 95, 285 and 25 recordings. Without
-a sleep-hours file the sleep-time arm A2b-S is not compared. Two steps are not in this repository yet: the one that
-makes the UCD event files of the work folder, and the one that writes the stored series as input files of
-`estimator/sarm.mjs` for the sleep-hours file.
+a sleep-hours file the sleep-time arm A2b-S is not compared. For that file, `estimator/est_eq.py gen-stored <new
+folder>` (with `APNOEA_ROOT` set) writes the stored series as input files, and `estimator/sarm.mjs` writes the
+sleep-hours file from a list of their paths.
 
 Note 8 gives the repairs of the loader after an outside code review, and note 9 corrects seven statements of note 8.
 `loader/ahiref.py`, `loader/reftable_isl.py` and `tests/isl_kat.py` are the repaired files. The reference tables did not

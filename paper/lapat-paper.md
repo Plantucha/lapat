@@ -38,7 +38,7 @@ cohorts of the blind read the filter did not have that effect.
 - **Gate.** The artifact filter of the shipped detector: it removes a dip whose value falls more than 1.5 points in
   one second near its start, or during which the pulse is lost.
 - **Arm.** One estimator of the index. The arms were fixed before any of them was scored (section 3.3).
-- **Shipped estimate.** What the Tepna application printed before this study: the 4 % dip rate, with the gate, times
+- **Shipped estimate.** What the open application [T1] printed before this study: the 4 % dip rate, with the gate, times
   1.1.
 - **Fit side, out of fold.** Scores on the open recordings: each set scored by formulas fitted on the other sets.
   These figures guided one decision and are not estimates of performance.
@@ -210,7 +210,7 @@ Acknowledgements give the text that each study asks for, word for word.
 
 No open set is on the blind side. The study text had planned for blind open sets; the two candidates give no
 reference of the kind above together with a one-hertz series, and the pre-statement of the read left them out
-before any read. **One study is not blind for the plain dip count.** Two earlier reads of the Tepna project set a dip rate beside a
+before any read. **One study is not blind for the plain dip count.** Two earlier reads by the author set a dip rate beside a
 scored index on the Sleep Heart Health Study, and their pooled figures are public: one of the 4 % dip rate on visit
 1, and a refit on visits 1 and 2 that used, among others, the two indices that are the references here. So that
 study is not blind for the plain 3 % dip rate against the primary reference. No fitted arm of this study was fitted
@@ -230,7 +230,7 @@ estimators see no stage, no event and no set name.
 
 ### 3.2 The dip detector, and its equality with the shipped code
 
-All dip counts come from one detector: a port of the detector of the Tepna application [T1] into the study code. The
+All dip counts come from one detector: a port of the detector of that application [T1] into the study code. The
 baseline at a second is the 90th centile of the 300 s before it; a dip opens at baseline minus 3 (or 4) points and
 closes when the value rises above that level; it counts with at least 10 measured seconds.
 
@@ -609,10 +609,8 @@ open sets are fetched from their makers; no recording is redistributed. The rest
 their archive under its agreement; this repository holds pooled blind figures only, as that agreement allows, and no
 row of a single recording of any set.
 
-The study is kept apart from the two projects that it uses, and it cites them. The application whose estimate is
-tested, and whose detector is ported, is Tepna [T1]. The oximeter stager of the sleep-time arms and the tool that
-checks the time stamps are those of Klimbat [K2]; the code reads the four files of that stager from a checkout of
-its version of 14 December 2026, checks each against a pinned checksum, and does not copy them.
+The code reads the four files of the oximeter stager of the sleep-time arms [K2] from a checkout of its version of
+14 December 2026 and checks each against a pinned checksum; the files are not copied.
 
 ## Acknowledgements
 

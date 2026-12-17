@@ -9,9 +9,9 @@
 **An estimate of the apnoea-hypopnoea index of one night, from blood oxygen once a second. Fitted on open
 recordings only, tested once on research cohorts that no fit saw.**
 
-*"Lapat po dechu" is Czech for "to gasp for breath".* Lapat is a study, and the name of its estimator. It is a
-study of its own: it is not a part of the Klimbat stagers, and it cites Klimbat and Tepna where it uses them
-([Relation to Klimbat and Tepna](#relation-to-klimbat-and-tepna)).
+*"Lapat po dechu" is Czech for "to gasp for breath".* Lapat is a study, and the name of its estimator.
+
+A byproduct project of **[Tepna](https://tepna.net)**  ·  [github.com/Plantucha/Tepna](https://github.com/Plantucha/Tepna)  ·  [doi:10.5281/zenodo.22068939](https://doi.org/10.5281/zenodo.22068939)
 
 **Not a medical device. The estimate is a band for one night, not a diagnosis.**
 
@@ -24,7 +24,7 @@ once, on 14,388 recordings of four restricted research studies.
 | Question | Answer |
 |---|---|
 | Does a formula of four oximetry terms rank nights by severity better than the plain count of 3 % dips? | **No.** Rank correlation of the formula minus that of the dip count: -0.005 (-0.008 to -0.002). A negative result. |
-| Does a dip count with a refitted constant come closer to the laboratory index than the estimate that the Tepna application printed? | **Yes.** Median absolute error of the printed estimate minus that of the refitted count: 4.48 (4.22 to 4.72) events per hour. |
+| Does a dip count with a refitted constant come closer to the laboratory index than the estimate that the application printed before this study? | **Yes.** Median absolute error of the printed estimate minus that of the refitted count: 4.48 (4.22 to 4.72) events per hour. |
 
 The two intervals are at 97.5 %. The rule that was fixed beforehand recommends the **refitted dip count**:
 
@@ -54,22 +54,8 @@ makers ([`ATTRIBUTION.md`](ATTRIBUTION.md)). The restricted cohorts come from th
 the blind figures here are figures of the pool and of whole cohorts only.
 
 The folder is named `apnoea/` and the texts are in `pre-statements/` because the stamped texts name these paths.
-The stamped texts were written while the study was kept beside the Klimbat stagers. Where one of them says "the
+Where a stamped text says "the
 repository" or "the release", it means these same folders. A stamped text is never edited.
-
-## Relation to Klimbat and Tepna
-
-- **Tepna** ([tepna.net](https://tepna.net), [doi:10.5281/zenodo.22068939](https://doi.org/10.5281/zenodo.22068939))
-  is the open application whose printed estimate this study tests. The dip detector of the study is a port of the
-  detector of Tepna, and a check proves the port equal to it on every stored series (`apnoea/estimator/`).
-- **Klimbat** ([github.com/Plantucha/klimbat](https://github.com/Plantucha/klimbat),
-  [doi:10.5281/zenodo.24862629](https://doi.org/10.5281/zenodo.24862629)) is a set of small sleep stagers. The
-  sleep-time arms of this study run the oximeter formula of Klimbat **version 0.4.6**, unchanged, to get the
-  estimated sleep hours of a night. The four files of that stager are not copied here: the code reads them from a
-  Klimbat checkout and stops if one of them is not the pinned file. The stamp tool `pre-statements/stamp.py` is
-  the tool of Klimbat 0.4.6, byte for byte, because the start gates of the runs pin its checksum.
-
-Both are cited in [`CITATION.cff`](CITATION.cff) and in the paper.
 
 ## Check it
 
