@@ -82,7 +82,7 @@ wrist device.
 
 | Folder | What it holds |
 |---|---|
-| [`paper/`](paper/) | The paper of the study, with its two figures. Not peer reviewed. |
+| [`paper/`](paper/) | The paper of the study, with its two figures. Not peer reviewed. The Markdown file is the source; [`paper/html/lapat-paper.html`](paper/html/lapat-paper.html) is the same text as a page, and [`paper/lapat-paper.pdf`](paper/lapat-paper.pdf) is that page printed. |
 | [`model-cards/lapat.md`](model-cards/lapat.md) | The card: what the estimate is, what it needs, where it is wrong, what not to conclude. |
 | [`apnoea/`](apnoea/README.md) | The code: the readers of the reference index, the dip detector and the terms, the fit, the six frozen formula files, the runner of the one blind read, and known-answer tests with lists of planted faults. |
 | [`pre-statements/`](pre-statements/) | The stamped texts: the reference rules with their notes 1 to 11, the pre-statement of the study with the result of the fit side, the pre-statement of the blind read with its result. Each has two time stamps of time-stamp services and a proof in the Bitcoin chain. `stamp.py` checks them. |
