@@ -12,7 +12,7 @@ can show that, and no group has done it yet. This page is an invitation.
 
 ## What you can repeat, from the least work to the most
 
-1. **The stamps and the tests** (minutes, no data). The commands are in [`README.md`](README.md), "Run the tests".
+1. **The stamps and the tests** (minutes, no data). The commands are in [`README.md`](README.md), "Check it".
    Add `ots verify` for the Bitcoin proofs.
 2. **The fit** (the three open corpora). "Repeat the fit from the open sets" in
    [`apnoea/README.md`](apnoea/README.md): `refit.py` fits every formula again from tables that you write
