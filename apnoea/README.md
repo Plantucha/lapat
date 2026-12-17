@@ -40,7 +40,7 @@ the reference table of the first two corpora. In the comments of the code the sa
 | `estimator/sarm.py`, `estimator/sarm.mjs` | the sleep-time terms; the wrapper that gets estimated sleep hours from the oximeter formula of Klimbat 0.4.6 |
 | `estimator/run_fit.py` | the fit-side run, with its start gates (stamped text, pinned tables, one run only) |
 | `estimator/refit.py` | a repeat of the final fit from tables that you made yourself: compares the coefficients with the frozen formula files; with its self-test |
-| `estimator/est_eq.py`, `est_eq2.py`, `est_ref.mjs`, `est_diag.py` | the equality check of the port against the detector that it ports |
+| `estimator/est_eq.py`, `est_eq2.py`, `est_ref.mjs`, `est_diag.py` | the equality check of the port against the detector that it ports. It needs the source of the Tepna application at the commit that the stamped text names (`git clone https://github.com/Plantucha/Tepna tepna`, then `git -C tepna checkout 68f1f6ff6`), and the stored series of the open sets; `est_eq.py` holds the SHA-256 of the five files that it reads |
 | `estimator/est_pn.mjs`, `est_pn_cmp.py`, `sarm_sum.py` | pooled side checks: the whole-night routine against the port's parts; counts of the sleep-hours run |
 | `estimator/logs/equality-run.log` | the log of the last equality check (pooled counts; the folder names of the machine are masked) |
 | `tests/est_kat.py`, `tests/est_mut.py` | known-answer test of `est.py`; faults put into `est.py`, each must be caught |
@@ -102,7 +102,8 @@ cannot make the same bytes. `estimator/refit.py` is for that person:
 
 It fits each arm again and compares the coefficients and the counts of recordings with the frozen formula files.
 It checks no stamp, writes no file and prints pooled lines only. On the work folder of the study it reads 406
-recordings (iSLEEPS 96, PSG-Audio 285, UCD 25) and reports every arm equal, on 95, 285 and 25 recordings. Without
+recordings (iSLEEPS 96, PSG-Audio 285, UCD 25) and reports every arm equal, on 95, 285 and 25 recordings. One of the
+96 iSLEEPS recordings enters no fit, so the fit has 405 recordings, the figure of the paper. Without
 a sleep-hours file the sleep-time arm A2b-S is not compared. For that file, `estimator/est_eq.py gen-stored <new
 folder>` (with `APNOEA_ROOT` set) writes the stored series as input files, and `estimator/sarm.mjs` writes the
 sleep-hours file from a list of their paths.
@@ -183,6 +184,9 @@ Three limits of the runner, which the stamped texts fix as it is:
   count of the recordings that enter, the table of the recordings left out before any estimate gives a count for
   each cohort and reason, and the columns "left out" give counts. The size of a small group can follow from
   these counts. In the read of 16 December 2026 no group had fewer than 10 recordings.
+- The runner does not hold the `series` path of a table line inside the folder of the table: it reads an absolute
+  path, and a path with `..`. Only the session that runs the read writes that table. Do not run the runner on a
+  table that somebody else wrote.
 - The limits of agreement are computed over recordings: two visits of one person enter as two recordings.
 
 `objects/` holds the six objects of the fit-side run, as that run wrote them; the result text of the fit side lists

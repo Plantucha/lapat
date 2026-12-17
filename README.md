@@ -18,7 +18,7 @@ recordings only, tested once on research cohorts that no fit saw.**
 [![Not a medical device](https://img.shields.io/badge/not_a-medical_device-b3261e?style=for-the-badge)](model-cards/lapat.md)
 
 [![Fitted on open recordings](https://img.shields.io/badge/fitted_on-open_recordings-1f8a5b)](ATTRIBUTION.md)
-[![Blind test](https://img.shields.io/badge/blind_test-14%2C388_unseen_recordings-1f8a5b)](#the-two-questions)
+[![Blind test](https://img.shields.io/badge/one_blind_read-14%2C388_recordings_no_fit_saw-1f8a5b)](#the-two-questions)
 [![Fixed before any score](https://img.shields.io/badge/pre--stated-time--stamped_texts-8a5cf6)](pre-statements/)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25344372.svg)](https://doi.org/10.5281/zenodo.25344372)
 [![Checks](https://github.com/Plantucha/lapat/actions/workflows/check.yml/badge.svg)](https://github.com/Plantucha/lapat/actions/workflows/check.yml)
@@ -51,7 +51,7 @@ bands is kappa 0.611 (0.602 to 0.620). It reads high where there is little apnoe
 under 5) and low in severe apnoea (bias -8.35 with a reference of 30 or over). It estimates the index of one
 scoring rule: against an index under the 4 % rule it reads high (pooled bias 7.84).
 
-Three things that the answer "yes" does not say:
+Four things that the two answers do not say:
 
 - **The refit moves the bias, not the rank.** The refitted count is a rising function of the plain count of
   3 % dips, so the two rank nights in the same order. Its pooled median absolute error is not smaller than that
@@ -68,6 +68,12 @@ Three things that the answer "yes" does not say:
   texts, the code and the formula files were fixed before the read. They cannot show what a person looked at
   before it; section 0 of the study pre-statement lists what had been read. No other group has repeated the
   read.
+- **One of the four studies is not blind for the plain dip count.** Before this study, two reads by the author
+  had set a dip rate beside a scored index on the Sleep Heart Health Study, and their pooled figures are public.
+  That study gives more than half of the recordings. No formula of this study was fitted or chosen on it. With
+  it left out, 6,543 recordings stay: the answer to the first question is still no, but its interval holds zero
+  (-0.002 (-0.007 to 0.003)), so on the three studies that no earlier read touched the formula ranks neither
+  better nor worse than the plain count. The answer to the second question stays yes (4.74 (4.39 to 5.20)).
 
 The fit and the test used the oximeters of sleep laboratories, and adults only. No figure here is for a ring or a
 wrist device.
@@ -105,8 +111,13 @@ be new.
     python3 pre-statements/stamp.py verify
 
 [`apnoea/README.md`](apnoea/README.md) lists every test and every file. `.github/workflows/check.yml` runs them
-all. `stamp.py verify` checks the time stamps of the 17 texts; the block of each Bitcoin proof is checked with the
-OpenTimestamps client when it is installed.
+all. `stamp.py verify` checks the time stamps of the 17 texts. For the two signed stamps of each text that is a
+full check, with no network. For the Bitcoin proof it is a part: the tool checks that the proof belongs to the
+text and names a block, and it does not ask the chain whether that block holds the value. Neither does the
+workflow. That last step needs the OpenTimestamps client and a Bitcoin node or a block explorer:
+
+    pip install opentimestamps-client
+    ots verify pre-statements/2026-12-16-lapat-blind-read-prestatement.md.ots
 
 The fit from the open sets needs the three corpora and the reference tables that the loader writes;
 `apnoea/estimator/refit.py` then repeats the final fit and compares it with the frozen formula files
@@ -119,6 +130,23 @@ whether a copy has the same bytes; `sources` prints the record and the layout of
 and it prints no file name. On 17 December 2026 each of these files of UCD and of PSG-IPA had the SHA-256 that
 PhysioNet lists, and each of these files of APSAA and of the two iSLEEPS releases had the MD5 that its host
 lists. The files of PSG-Audio were not compared with a list of its host.
+
+## History of this repository
+
+The study was built in a private working repository and moved here on 16 December 2026. The result of the blind
+read names two commits of that working repository, `212725d` and `85335db`. They are not in this history and
+nobody outside can check them. What binds the code of the read is the SHA-256 of each file: the pre-statement of
+the read names them, and the files here have them. On 17 December 2026, before the repository became public, its
+history was written again to replace an author address in the commits; no file changed, and the tag `v0.1.0` was
+made again on the same files.
+
+The result of the blind read gives two hashes that are easy to mix up: `7b0718…` is the file of pooled tables
+that the read wrote, and `2349e7…`, inside those tables, is the input table of recordings.
+
+## Repeat it
+
+No other group has repeated a figure of this study. [`REPLICATION.md`](REPLICATION.md) says what a repetition
+needs and how to report one; a result that disagrees will be listed here like one that agrees.
 
 ## Cite
 

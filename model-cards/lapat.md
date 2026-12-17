@@ -20,6 +20,9 @@ release (95), PSG-Audio (285). Licences and records: [`ATTRIBUTION.md`](../ATTRI
 
 **Test.** One read, by a scoring session that fitted nothing, on 14,388 recordings of four restricted
 research studies in six cohorts. Figures of the pool and of whole cohorts only.
+One of the four studies, the Sleep Heart Health Study, is not blind for the plain dip count: two earlier reads by the
+author had set a dip rate beside a scored index on it. No formula was fitted or chosen on it. With it left out (6,543
+recordings stay) the Q1 difference is -0.002 (-0.007 to 0.003), an interval that holds zero, and Q2 stays yes.
 
 **Result.** Q1, the rank correlation of the four-term formula minus that of the plain 3 % dip rate: -0.005 (-0.008 to -0.002)
 (97.5 % interval), answer no. Q2, the median absolute error of the shipped estimate minus that of the refitted dip
