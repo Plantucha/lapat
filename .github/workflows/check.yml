@@ -45,6 +45,7 @@ jobs:
           python -I -B $A/fs_kat.py $E/fit.py $E/score.py
           python -I -B $A/sarm_kat.py $E/sarm.py $E/fit.py
           python -I -B $E/run_fit.py synthetic "$W/syn"
+          python -I -B $E/refit.py selftest
           python -I -B $A/gate_kat.py $E "$W/root" "$W/g1"
           python -I -B $A/gate_kat2.py $E "$W/root" "$W/g2"
           python -I -B -u $A/sarm_node_kat.py $E/sarm.mjs klimbat "$W/sn"

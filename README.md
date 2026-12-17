@@ -89,7 +89,9 @@ be new.
 all. `stamp.py verify` checks the time stamps of the 17 texts; the block of each Bitcoin proof is checked with the
 OpenTimestamps client when it is installed.
 
-The fit from the open sets needs the three corpora and the reference tables that the loader writes. The blind
+The fit from the open sets needs the three corpora and the reference tables that the loader writes;
+`apnoea/estimator/refit.py` then repeats the final fit and compares it with the frozen formula files
+(see "Repeat the fit from the open sets" in [`apnoea/README.md`](apnoea/README.md)). The blind
 read cannot be repeated without the restricted cohorts; its runner, its pre-statement and its pooled tables are
 here.
 

@@ -39,6 +39,7 @@ the reference table of the first two corpora. In the comments of the code the sa
 | `estimator/score.py` | the measures and the bootstrap |
 | `estimator/sarm.py`, `estimator/sarm.mjs` | the sleep-time terms; the wrapper that gets estimated sleep hours from the oximeter formula of Klimbat 0.4.6 |
 | `estimator/run_fit.py` | the fit-side run, with its start gates (stamped text, pinned tables, one run only) |
+| `estimator/refit.py` | a repeat of the final fit from tables that you made yourself: compares the coefficients with the frozen formula files; with its self-test |
 | `estimator/est_eq.py`, `est_eq2.py`, `est_ref.mjs`, `est_diag.py` | the equality check of the port against the detector that it ports |
 | `estimator/est_pn.mjs`, `est_pn_cmp.py`, `sarm_sum.py` | pooled side checks: the whole-night routine against the port's parts; counts of the sleep-hours run |
 | `estimator/logs/equality-run.log` | the log of the last equality check (pooled counts; the folder names of the machine are masked) |
@@ -81,6 +82,28 @@ The read on the cleaned PSG-Audio annotation files is note 6 (rule) and note 7 (
 `APNOEA_PSGA` (the folder that holds `APNEA_RML_clean`) and the out folder of the first table:
 
     python3 -I -B -u apnoea/loader/psga_clean.py apnoea/loader <folder of the first table> <out folder> [limit]
+
+### Repeat the fit from the open sets
+
+`estimator/run_fit.py real` is the record of the one fit-side run. It starts only on the reference tables with the
+pinned checksums, and those tables hold ids that are hashed with a key that is not published, so a second person
+cannot make the same bytes. `estimator/refit.py` is for that person:
+
+1. Get the three corpora of the fit side; [`ATTRIBUTION.md`](../ATTRIBUTION.md) gives the record of each.
+2. Make a work folder with a file `.idkey` that holds random bytes of your own, and with the UCD event files as
+   `loader/reftable.py` reads them. Set the environment variables above.
+3. Write the two tables: `loader/reftable.py` with the out folder `<work folder>/ref`, and
+   `loader/reftable_isl.py` with the out folder `<work folder>/ref-isl`.
+4. Run the repeat:
+
+       python3 -I -B apnoea/estimator/refit.py repeat <work folder> apnoea/objects [<sleep-hours file>]
+
+It fits each arm again and compares the coefficients and the counts of recordings with the frozen formula files.
+It checks no stamp, writes no file and prints pooled lines only. On the work folder of the study it reads 406
+recordings (iSLEEPS 96, PSG-Audio 285, UCD 25) and reports every arm equal, on 95, 285 and 25 recordings. Without
+a sleep-hours file the sleep-time arm A2b-S is not compared. Two steps are not in this repository yet: the one that
+makes the UCD event files of the work folder, and the one that writes the stored series as input files of
+`estimator/sarm.mjs` for the sleep-hours file.
 
 Note 8 gives the repairs of the loader after an outside code review, and note 9 corrects seven statements of note 8.
 `loader/ahiref.py`, `loader/reftable_isl.py` and `tests/isl_kat.py` are the repaired files. The reference tables did not
