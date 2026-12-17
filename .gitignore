@@ -1,0 +1,11 @@
+*.csv
+*.edf
+*.EDF
+.env
+*.h5
+*.npy
+*.npz
+*.parquet
+*.pyc
+__pycache__/
+/klimbat/

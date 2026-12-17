@@ -1,0 +1,110 @@
+start 2026-12-15 19:12:02 EST  negative control: 0
+free on <work folder> 55G
+== pins
+b024f9953814d85ec19386a86967897c70fc1b1664150b47531a2a787f9507c6  est.py
+05280036e4a39200cd164dd4926e2e980aa2e97d800ece83dfd1658e139dfc1b  est_eq.py
+ae7bff7d6ca4e1e37c7e3f5ec9777d8618e51214771317b57e9fe1f519d8d8c2  est_eq2.py
+1d1d513baf42ba400da2ccdf3fb8648509806a7fa8e33c6ef336fed1feee1526  est_ref.mjs
+4cfb7e1d592f97bc7064e7d87cee236051a6abd69af5282cfa27b2afa3bb901f  est_kat.py
+f4f91845976a14db75f7e1077449c95892dd04855d57cbe1a40391ccba614301  est_mut.py
+14cfe2fde372afd0cd717e082f90392bb4189ca7615ad0ec42afbf6d1e9be511  clock.js
+2f0de1c7c5c7e0446e6c67325b746b1d6bd1a074977fcaa60f5ce616ba12161e  clock-seam.js
+0050ad3f9dc738121e9bccabbcc77cc95f5528f782f1a8978eada8ef436e2fa2  kernel-constants.js
+e46623f70011781215f45c330965dd8a269cd66211d611e9c38dea5ed4150fd6  oxydex-dsp.js
+9b2280a2b3048d4deb78a1a2477ec1c355d72fd4ce4515f6ae8fa133f5406556  oxydex-util.js
+== known-answer test
+checks 135, failed 0
+== faults against the known-answer test
+unchanged module: rc 0, checks 135, failed 0
+faults 71, caught 71, missed 0, unusable 0
+== synthetic set  19:12:11
+synthetic series written: 406
+port ran on 406 series
+reference source hashes (each must be the pinned one):
+  ok   2f0de1c7c5c7e0446e6c67325b746b1d6bd1a074977fcaa60f5ce616ba12161e clock-seam.js
+  ok   14cfe2fde372afd0cd717e082f90392bb4189ca7615ad0ec42afbf6d1e9be511 clock.js
+  ok   0050ad3f9dc738121e9bccabbcc77cc95f5528f782f1a8978eada8ef436e2fa2 kernel-constants.js
+  ok   e46623f70011781215f45c330965dd8a269cd66211d611e9c38dea5ed4150fd6 oxydex-dsp.js
+  ok   9b2280a2b3048d4deb78a1a2477ec1c355d72fd4ce4515f6ae8fa133f5406556 oxydex-util.js
+series: port 406, reference 406, in both 406
+synthetic  series  406  equal  406  events 3%    347 (taken out as artifact  1038)  4%    269 (artifact   888)  no rate 125
+fields that differ: none
+RESULT: 406 of 406 series equal
+synthetic compare rc=0
+== second synthetic set (gate) with its power check  19:12:13
+port ran on 400 series
+reference source hashes (each must be the pinned one):
+  ok   2f0de1c7c5c7e0446e6c67325b746b1d6bd1a074977fcaa60f5ce616ba12161e clock-seam.js
+  ok   14cfe2fde372afd0cd717e082f90392bb4189ca7615ad0ec42afbf6d1e9be511 clock.js
+  ok   0050ad3f9dc738121e9bccabbcc77cc95f5528f782f1a8978eada8ef436e2fa2 kernel-constants.js
+  ok   e46623f70011781215f45c330965dd8a269cd66211d611e9c38dea5ed4150fd6 oxydex-dsp.js
+  ok   9b2280a2b3048d4deb78a1a2477ec1c355d72fd4ce4515f6ae8fa133f5406556 oxydex-util.js
+series: port 400, reference 400, in both 400
+synthetic  series  400  equal  400  events 3%   1774 (taken out as artifact   706)  4%   1373 (artifact   404)  no rate 0
+fields that differ: none
+RESULT: 400 of 400 series equal
+compare rc=0
+power check on the second synthetic set:
+  gate-win-9         rc 1  RESULT: 345 of 400 series equal
+  gate-win-11        rc 1  RESULT: 344 of 400 series equal
+  gate-hi            rc 1  RESULT: 178 of 400 series equal
+  gate-lo            rc 1  RESULT: 203 of 400 series equal
+  pulse-floor-0.45   rc 1  RESULT: 309 of 400 series equal
+  pulse-floor-incl   rc 1  RESULT: 355 of 400 series equal
+  pulse-band         rc 1  RESULT: 256 of 400 series equal
+  edge-41            rc 1  RESULT: 277 of 400 series equal
+  edge-39            rc 1  RESULT: 285 of 400 series equal
+  edge-strict        rc 1  RESULT: 277 of 400 series equal
+  edge-before        rc 1  RESULT: 273 of 400 series equal
+  edge-before-3      rc 1  RESULT: 278 of 400 series equal
+  fall-from-2        rc 1  RESULT: 276 of 400 series equal
+  fall-from-4        rc 1  RESULT: 257 of 400 series equal
+  fall-2.5           rc 1  RESULT: 318 of 400 series equal
+  no-gate            rc 1  RESULT: 57 of 400 series equal
+  missing-counted    rc 1  RESULT: 240 of 400 series equal
+faulty ports found different: 17 of 17
+second synthetic set rc=0
+== power check on the synthetic set: each faulty port must differ; a reference from other files must be refused
+  entry-strict                 rc 1  RESULT: 277 of 406 series equal
+  gate-win-9                   rc 1  RESULT: 401 of 406 series equal
+  fill-59                      rc 1  RESULT: 359 of 406 series equal
+  length-11                    rc 1  RESULT: 365 of 406 series equal
+  edge-41                      rc 1  RESULT: 405 of 406 series equal
+  round-even                   rc 1  RESULT: 403 of 406 series equal
+  input-round-even             rc 1  RESULT: 336 of 406 series equal
+  input-round-floor            rc 1  RESULT: 81 of 406 series equal
+  input-range-49               rc 1  RESULT: 339 of 406 series equal
+  input-range-99               rc 1  RESULT: 349 of 406 series equal
+  input-range-strict           rc 1  RESULT: 314 of 406 series equal
+  input-range-before-rounding  rc 1  RESULT: 296 of 406 series equal
+  input-pulse-floor            rc 1  RESULT: 402 of 406 series equal
+  input-empty-pulse-no-gate    rc 1  RESULT: 400 of 406 series equal
+faulty ports found different: 14 of 14
+  other-source                 rc 1  RESULT: the reference did not run the pinned app files: no comparison
+reference from other files refused: yes
+power result: ok rc=0
+== stored series: inputs (raw)  19:12:50
+stored series written: ref 310
+stored series written: ref-isl 96
+stored series written: ref-apsaa 32
+stored series written: ref-ipa 5
+== reference (shipped code)  19:12:55
+== port  19:13:03
+port ran on 443 series
+== compare  19:13:17
+reference source hashes (each must be the pinned one):
+  ok   2f0de1c7c5c7e0446e6c67325b746b1d6bd1a074977fcaa60f5ce616ba12161e clock-seam.js
+  ok   14cfe2fde372afd0cd717e082f90392bb4189ca7615ad0ec42afbf6d1e9be511 clock.js
+  ok   0050ad3f9dc738121e9bccabbcc77cc95f5528f782f1a8978eada8ef436e2fa2 kernel-constants.js
+  ok   e46623f70011781215f45c330965dd8a269cd66211d611e9c38dea5ed4150fd6 oxydex-dsp.js
+  ok   9b2280a2b3048d4deb78a1a2477ec1c355d72fd4ce4515f6ae8fa133f5406556 oxydex-util.js
+series: port 443, reference 443, in both 443
+ref        series  310  equal  310  events 3%  36924 (taken out as artifact 20772)  4%  22863 (artifact 19181)  no rate 0
+ref-apsaa  series   32  equal   32  events 3%   7783 (taken out as artifact  2328)  4%   5875 (artifact  2281)  no rate 0
+ref-ipa    series    5  equal    5  events 3%    482 (taken out as artifact    33)  4%    293 (artifact    26)  no rate 0
+ref-isl    series   96  equal   96  events 3%   9732 (taken out as artifact  2047)  4%   4469 (artifact  1502)  no rate 0
+fields that differ: none
+RESULT: 443 of 443 series equal
+stored compare rc=0
+inputs kept in <work folder> 443 files, 152 MB
+end 2026-12-15 19:13:17 EST every step held: known-answer test, faults, synthetic, gate, power, stored

@@ -1,0 +1,62 @@
+cff-version: 1.2.0
+message: "If you use this study, its formulas or its code, please cite Lapat with the metadata below, and cite the sets that ATTRIBUTION.md lists."
+title: "Lapat: apnoea severity from one-hertz oximetry. Open-data fit, blind test"
+abstract: >-
+  Lapat estimates the apnoea-hypopnoea index of one night from blood oxygen at
+  one value a second. Two formulas were fitted on openly licensed recordings
+  only, with every choice fixed and time-stamped before a score, and read once
+  on restricted research cohorts by a session that fitted nothing. The
+  repository holds the code, the frozen formula files, the stamped texts and
+  the paper. Code under Apache-2.0; formula files, texts, paper and figures
+  under CC BY 4.0. Not a medical device.
+type: software
+authors:
+  - family-names: Planicka
+    given-names: Michal
+    orcid: https://orcid.org/0009-0008-3501-3596
+version: 0.1.0
+date-released: "2026-12-16"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - sleep apnoea
+  - apnoea-hypopnoea index
+  - pulse oximetry
+  - oxygen desaturation index
+  - open data
+  - pre-registration
+references:
+  - type: software
+    title: "Klimbat: small sleep stagers from open data"
+    authors:
+      - family-names: Planicka
+        given-names: Michal
+        orcid: "https://orcid.org/0009-0008-3501-3596"
+    version: 0.4.6
+    doi: 10.5281/zenodo.24862629
+    repository-code: "https://github.com/Plantucha/klimbat"
+    year: 2026
+    notes: "The sleep-time arms run the oximeter formula of Klimbat 0.4.6 unchanged; the stamp tool of this repository is the one of that version."
+  - type: report
+    title: "Klimbat Oximeter"
+    authors:
+      - family-names: Planicka
+        given-names: Michal
+        orcid: "https://orcid.org/0009-0008-3501-3596"
+    publisher:
+      name: Zenodo
+    doi: 10.5281/zenodo.24862589
+    year: 2026
+    notes: "The paper of the oximeter stager that the sleep-time arms use."
+  - type: software
+    title: "Tepna — Physiological-Signal Analysis Suite"
+    authors:
+      - family-names: Planicka
+        given-names: Michal
+        orcid: "https://orcid.org/0009-0008-3501-3596"
+    doi: 10.5281/zenodo.22068939
+    repository-code: "https://github.com/Plantucha/Tepna"
+    url: "https://tepna.net"
+    year: 2026
+    notes: "The application whose printed estimate the study tests. The dip detector of the study is a port of the detector of Tepna."
