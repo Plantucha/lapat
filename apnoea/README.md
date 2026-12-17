@@ -34,7 +34,7 @@ the reference table of the first two corpora. In the comments of the code the sa
 | `checks/small_r2_patch.py` | the repairs of note 10 as a list of exact text changes |
 | `checks/small_r2_counts.py` | the pooled counts of note 10 on PSG-IPA (staged time against the signal series) |
 | `checks/ucd_check.py` | the one check of the UCD reference against the subject table of the makers (note 11); its report holds pooled figures and some figures of single recordings (the largest difference of a pair for each quantity that it compares, the lowest and the highest age), and it names no recording |
-| `estimator/est.py` | the dip detector (a port of the detector of the Tepna application) and the terms of a recording |
+| `estimator/est.py` | the dip detector (a port of the detector of the Tepna application) and the terms of a recording. Two of its guards never act in this study: the floor of 0.01 hours under a rate (a rate needs 60 measured seconds), and the test for an empty pulse list in the gate (the series are prepared first). They come with the port; the stamped texts fix the file |
 | `estimator/fit.py` | the arms, the fit, the fitted object and its reader |
 | `estimator/score.py` | the measures and the bootstrap |
 | `estimator/sarm.py`, `estimator/sarm.mjs` | the sleep-time terms; the wrapper that gets estimated sleep hours from the oximeter formula of Klimbat 0.4.6 |

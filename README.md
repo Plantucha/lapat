@@ -51,6 +51,24 @@ bands is kappa 0.611 (0.602 to 0.620). It reads high where there is little apnoe
 under 5) and low in severe apnoea (bias -8.35 with a reference of 30 or over). It estimates the index of one
 scoring rule: against an index under the 4 % rule it reads high (pooled bias 7.84).
 
+Three things that the answer "yes" does not say:
+
+- **The refit moves the bias, not the rank.** The refitted count is a rising function of the plain count of
+  3 % dips, so the two rank nights in the same order. Its pooled median absolute error is not smaller than that
+  of the plain count: the difference is 0.12 (0.00 to 0.24). The rule compared the refitted count with the
+  estimate that the application printed, which counts 4 % dips; it holds no test against the plain 3 % count.
+- **The recommended formula is not the best arm of the read.** A secondary arm, the four-term formula with the
+  artifact gate, had the largest pooled rank correlation and the smallest pooled median absolute error of the
+  ten arms. Against the plain count: rank difference 0.024 (0.020 to 0.027), error difference -0.57 (-0.67 to
+  -0.47). No rule chose it, and it was seen after the read, so it is not recommended. It is a question for a
+  study with its own pre-statement.
+- **"Blind" is a separation of sessions, not of persons.** One author directed both sessions. The session that
+  fitted the formulas never loaded an index of a restricted cohort. The scoring session was a second session of
+  the same AI assistant: it ran the code from a clean checkout and fitted nothing. The stamps show that the
+  texts, the code and the formula files were fixed before the read. They cannot show what a person looked at
+  before it; section 0 of the study pre-statement lists what had been read. No other group has repeated the
+  read.
+
 The fit and the test used the oximeters of sleep laboratories, and adults only. No figure here is for a ring or a
 wrist device.
 

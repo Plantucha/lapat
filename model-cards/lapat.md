@@ -28,6 +28,12 @@ intervals): bias 0.27 (0.12 to 0.41) per hour; median absolute error 4.42 (4.34 
 (0.602 to 0.620); at 15 per hour, sensitivity 0.900 (0.893 to 0.907) and specificity 0.748 (0.738 to 0.759). With a
 reference of 30 or over its bias is -8.35 per hour.
 
+**What the result does not say.** The refitted count ranks nights as the plain count of 3 % dips does, and its pooled
+median absolute error is not smaller: the difference is 0.12 (0.00 to 0.24) per hour. A secondary arm, the four-term
+formula with the artifact gate, had the best pooled rank correlation and median absolute error of the ten arms; no
+rule chose it and it was seen after the read, so it is not recommended. The read was blind by a separation of
+sessions under one author, not of persons, and no other group has repeated it.
+
 ## The formulas
 
 With log the natural logarithm, and each term per hour of measured oximetry:
